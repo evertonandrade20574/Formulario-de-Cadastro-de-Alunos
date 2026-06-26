@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+    <!-- Configurações básicas da página -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título exibido na aba do navegador -->
+    <title>Sistema de Gestão de Alunos</title>
+
+    <!-- Arquivo de estilos da aplicação -->
+    <link rel="stylesheet" href="form.css">
+
+    <!-- Biblioteca utilizada para geração dos gráficos estatísticos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Biblioteca utilizada para geração de relatórios em PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+<body>
+
+    <!-- Cabeçalho principal da aplicação -->
+    <header>
+
+        <!-- Título do sistema -->
+        <h1>Sistema de Gestão de Alunos</h1>
+
+        <!-- Botão responsável pela alternância entre tema claro e escuro -->
+        <button id="btnTema" class="btn-tema">
+            Alternar Tema
+        </button>
+
+    </header>
+
+    <!-- Área responsável pelo cadastro e edição de alunos -->
+    <section class="container-formulario">
+
+        <form id="formulario">
+
+            <h2>Cadastro de Alunos</h2>
+
+            <!-- Campo para identificação do aluno -->
+            <label for="nome">Nome:</label>
+
+            <input
+                type="text"
+                id="nome"
+                placeholder="Digite o nome completo do aluno."
+                required
+            >
+
+            <!-- Registro acadêmico do aluno -->
+            <label for="rgm">RGM:</label>
+
+            <input
+                type="text"
+                id="rgm"
+                placeholder="Informe o número de registro acadêmico do aluno."
+                required
+            >
+
+            <!-- Componentes utilizados no cálculo da nota final -->
+            <label for="notaParcial">
+                Nota Parcial
+            </label>
+
+            <input
+                type="number"
+                id="notaParcial"
+                min="0"
+                max="2"
+                step="0.01"
+                placeholder="Digite uma nota entre 0 e 2"
+                required
+            >
+
+            <label for="notaExercicios">
+                Nota Exercícios
+            </label>
+
+            <input
+                type="number"
+                id="notaExercicios"
+                min="0"
+                max="1"
+                step="0.01"
+                placeholder="Digite uma nota entre 0 e 1"
+                required
+            >
+
+            <label for="notaProjeto">
+                Nota Projeto
+            </label>
+
+            <input
+                type="number"
+                id="notaProjeto"
+                min="0"
+                max="2"
+                step="0.01"
+                placeholder="Digite uma nota entre 0 e 2"
+                required
+            >
+
+            <label for="notaRegimental">
+                Nota Regimental
+            </label>
+
+            <input
+                type="number"
+                id="notaRegimental"
+                min="0"
+                max="5"
+                step="0.01"
+                placeholder="Digite uma nota entre 0 e 5"
+                required
+            >
+
+            <!-- Conjunto de ações principais da aplicação -->
+            <div class="grupo-botoes">
+
+                <!-- Salva um novo aluno ou atualiza um registro existente -->
+                <button
+                    type="button"
+                    id="btnCadastrar"
+                >
+                    Salvar Aluno
+                </button>
+
+                <!-- Exibe tabela, estatísticas, ranking e gráfico -->
+                <button
+                    type="button"
+                    id="btnMostrar"
+                >
+                    Mostrar Dados
+                </button>
+
+                <!-- Exporta os dados cadastrados para CSV -->
+                <button
+                    type="button"
+                    id="btnCSV"
+                >
+                    Exportar CSV
+                </button>
+
+                <!-- Gera um relatório PDF dos alunos cadastrados -->
+                <button
+                    type="button"
+                    id="btnPDF"
+                >
+                    Gerar PDF
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Área dinâmica destinada às estatísticas gerais da turma -->
+    <section id="estatisticas" class="oculto"></section>
+
+    <!-- Área responsável pela exibição gráfica do desempenho da turma -->
+    <section id="grafico-section" class="oculto">
+
+        <h2>Desempenho da Turma</h2>
+
+        <div class="grafico-container">
+            <canvas id="graficoConceitos"></canvas>
+        </div>
+
+    </section>
+
+    <!-- Ranking dos alunos ordenado pela nota final -->
+    <section id="ranking" class="oculto">
+
+        <h2>Ranking dos Alunos</h2>
+
+        <div id="rankingConteudo"></div>
+
+    </section>
+
+    <!-- Campo de pesquisa utilizado para filtrar registros -->
+    <section class="pesquisa-container oculto">
+
+        <input
+            type="text"
+            id="pesquisa"
+            placeholder="Pesquisar por nome ou RGM..."
+        >
+
+    </section>
+
+    <!-- Tabela principal contendo os dados dos alunos -->
+    <section class="tabela-container oculto">
+
+        <table id="tabelaDados">
+
+            <thead>
+
+                <tr>
+                    <th>Nome</th>
+                    <th>RGM</th>
+                    <th>Parcial</th>
+                    <th>Exercícios</th>
+                    <th>Projeto</th>
+                    <th>Regimental</th>
+                    <th>Final</th>
+                    <th>Conceito</th>
+                    <th>Ações</th>
+                </tr>
+
+            </thead>
+
+            <!-- Conteúdo preenchido dinamicamente pelo JavaScript -->
+            <tbody id="tbodyDados"></tbody>
+
+        </table>
+
+    </section>
+
+    <!-- Arquivo responsável pela lógica de negócio da aplicação -->
+    <script src="form.js"></script>
+
+</body>
+</html>

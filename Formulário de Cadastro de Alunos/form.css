@@ -1,0 +1,479 @@
+/* ==========================================
+   RESET E CONFIGURAÇÕES GERAIS
+   Padroniza espaçamentos e comportamento
+   dos elementos em diferentes navegadores.
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   ESTILO GLOBAL DA APLICAÇÃO
+   Define fonte, cores e aparência geral.
+========================================== */
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fafafa, #a5e8b2);
+    color: #333;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+/* ==========================================
+   CABEÇALHO
+   Exibe o título do sistema e o botão
+   de alternância de tema.
+========================================== */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    color: #2b9c47;
+}
+
+/* ==========================================
+   FORMULÁRIO DE CADASTRO
+   Estrutura principal para entrada dos
+   dados dos alunos.
+========================================== */
+
+.container-formulario {
+    margin-bottom: 20px;
+}
+
+form {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,0.1);
+
+    max-width: 800px;
+    margin: auto;
+}
+
+form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2b9c47;
+}
+
+/* ==========================================
+   RÓTULOS DOS CAMPOS
+========================================== */
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    margin-top: 10px;
+}
+
+/* ==========================================
+   CAMPOS DE ENTRADA
+   Utilizados para cadastro e edição.
+========================================== */
+
+input[type="text"],
+input[type="number"] {
+
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 6px;
+
+    margin-bottom: 10px;
+}
+
+/* Destaque visual ao selecionar um campo */
+input:focus {
+    outline: none;
+    border-color: #2b9c47;
+}
+
+/* Texto de orientação exibido nos campos */
+input::placeholder {
+    color: #888;
+    font-style: italic;
+}
+
+/* ==========================================
+   GRUPO DE BOTÕES
+   Organiza as ações principais do sistema.
+========================================== */
+
+.grupo-botoes {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+/* ==========================================
+   BOTÕES PADRÃO
+========================================== */
+
+button {
+
+    border: none;
+
+    padding: 12px 18px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    color: white;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+/* Pequena animação ao passar o mouse */
+button:hover {
+    transform: scale(1.03);
+}
+
+/* Botão de cadastro e atualização */
+#btnCadastrar {
+    background: #28a745;
+}
+
+/* Botão de exibição dos dados */
+#btnMostrar {
+    background: #007bff;
+}
+
+/* Botão de exportação CSV */
+#btnCSV {
+    background: #17a2b8;
+}
+
+/* Botão de geração PDF */
+#btnPDF {
+    background: #6f42c1;
+}
+
+/* Botão de alternância de tema */
+.btn-tema {
+    background: #343a40;
+}
+
+/* ==========================================
+   ESTATÍSTICAS DA TURMA
+   Exibe indicadores gerais de desempenho.
+========================================== */
+
+#estatisticas {
+    margin-top: 25px;
+}
+
+.tabela-estatisticas {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: white;
+
+    margin-top: 10px;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,0.1);
+}
+
+.tabela-estatisticas th {
+
+    background: #2b9c47;
+
+    color: white;
+}
+
+.tabela-estatisticas th,
+.tabela-estatisticas td {
+
+    border: 1px solid #ddd;
+
+    padding: 12px;
+
+    text-align: center;
+}
+
+/* ==========================================
+   ÁREA DE PESQUISA
+   Permite filtrar alunos por nome ou RGM.
+========================================== */
+
+.pesquisa-container {
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+/* ==========================================
+   TABELA PRINCIPAL
+   Exibe os registros cadastrados.
+========================================== */
+
+.tabela-container {
+    overflow-x: auto;
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: white;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,0.1);
+}
+
+th {
+
+    background: #2b9c47;
+
+    color: white;
+}
+
+th,
+td {
+
+    border: 1px solid #ddd;
+
+    padding: 12px;
+
+    text-align: center;
+}
+
+/* Destaca visualmente a linha selecionada */
+tbody tr:hover {
+    background: #f5f5f5;
+}
+
+/* ==========================================
+   CONCEITOS ACADÊMICOS
+   Identificação visual do resultado.
+========================================== */
+
+.aprovado {
+
+    background: #d4edda;
+
+    color: #155724;
+
+    font-weight: bold;
+}
+
+.reprovado {
+
+    background: #f8d7da;
+
+    color: #721c24;
+
+    font-weight: bold;
+}
+
+.avaliacao-final {
+
+    background: #fff3cd;
+
+    color: #856404;
+
+    font-weight: bold;
+}
+
+/* ==========================================
+   RANKING DOS ALUNOS
+   Exibe classificação baseada na nota final.
+========================================== */
+
+#ranking {
+    margin-top: 30px;
+}
+
+#ranking h2 {
+    margin-bottom: 10px;
+}
+
+.tabela-ranking {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: white;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,0.1);
+}
+
+.tabela-ranking th {
+
+    background: #ff9800;
+
+    color: white;
+}
+
+.tabela-ranking th,
+.tabela-ranking td {
+
+    border: 1px solid #ddd;
+
+    padding: 12px;
+
+    text-align: center;
+}
+
+/* ==========================================
+   GRÁFICO DE DESEMPENHO
+   Container do gráfico Chart.js.
+========================================== */
+
+#grafico-section {
+
+    margin-top: 30px;
+}
+
+#grafico-section h2 {
+
+    margin-bottom: 10px;
+}
+
+.grafico-container {
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,0.1);
+
+    max-width: 500px;
+
+    height: 350px;
+
+    margin: 0 auto;
+}
+
+#graficoConceitos {
+
+    max-width: 100%;
+
+    max-height: 300px;
+}
+
+/* ==========================================
+   BOTÕES DE MANUTENÇÃO DOS REGISTROS
+========================================== */
+
+.btn-editar {
+
+    background: #007bff;
+}
+
+.btn-excluir {
+
+    background: #dc3545;
+}
+
+/* ==========================================
+   TEMA ESCURO
+   Personalização visual para ambientes
+   com baixa luminosidade.
+========================================== */
+
+body.dark {
+
+    background: #1e1e1e;
+
+    color: white;
+}
+
+body.dark form,
+body.dark table,
+body.dark .tabela-estatisticas,
+body.dark .tabela-ranking,
+body.dark .grafico-container {
+
+    background: #2b2b2b;
+
+    color: white;
+}
+
+body.dark th {
+
+    background: #444;
+}
+
+body.dark td {
+
+    border-color: #555;
+}
+
+body.dark input {
+
+    background: #3a3a3a;
+
+    color: white;
+
+    border-color: #555;
+}
+
+body.dark tbody tr:hover {
+
+    background: #3d3d3d;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   Ajusta a interface para tablets
+   e dispositivos móveis.
+========================================== */
+
+@media (max-width: 768px) {
+
+    header {
+
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .grupo-botoes {
+
+        flex-direction: column;
+    }
+
+    button {
+
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   CLASSE UTILITÁRIA
+   Utilizada para ocultar elementos
+   até que sejam exibidos pelo JavaScript.
+========================================== */
+
+.oculto {
+    display: none;
+}
